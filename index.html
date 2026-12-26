@@ -2161,7 +2161,7 @@ return {chart,sunriseApprox,lahiriAyanamsa};
     async function installApp(){if(!deferredInstall){alert('Browser menu ထဲက "Add to Home screen / Install app" ကို ရွေးပါ။');return;}deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;document.getElementById('installBtn').style.display='none';}
     function toggleLargeText(){const on=document.body.classList.toggle('large-text');localStorage.setItem('mm_large_text',on?'1':'0');}
     function exportFamily(){const blob=new Blob([JSON.stringify(loadFamily(),null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='myanmar-astrology-family.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
-    function importFamily(ev){const f=ev.target.files[0];if(!f)return;f.text().then(t=>{try{const arr=JSON.parse(t);if(!Array.isArray(arr))throw 0;const clean=arr.filter(x=>x&&x.dateStr).map(x=>({...x,id:x.id||Date.now()+Math.random()}));saveFamily(clean.concat(loadFamily()));renderFamily();alert('မိသားစုစာရင်း import ပြီးပါပြီ။');}catch{alert('JSON ဖိုင် မှားနေပါသည်။');}});}
+    function importFamily(ev){const f=ev.target.files[0];if(!f)return;f.text().then(t=>{try{const arr=JSON.parse(t);if(!Array.isArray(arr))throw 0;const clean=arr.filter(x=>x&&x.dateStr).map((x,i)=>({...x,id:Date.now()*1000+i*10+Math.floor(Math.random()*10)}));saveFamily(clean.concat(loadFamily()));renderFamily();alert('မိသားစုစာရင်း import ပြီးပါပြီ။');}catch{alert('JSON ဖိုင် မှားနေပါသည်။');}});}
     async function shareResultImage(){
       if(!currentData)return;const c=currentData;const cv=document.createElement('canvas');cv.width=1080;cv.height=1350;const x=cv.getContext('2d');
       x.fillStyle='#0f172a';x.fillRect(0,0,1080,1350);x.strokeStyle='#f59e0b';x.lineWidth=6;x.strokeRect(36,36,1008,1278);
@@ -2751,14 +2751,14 @@ return {chart,sunriseApprox,lahiriAyanamsa};
                 <div class="family-name">${escapeHtml(item.name)}</div>
                 <div class="family-meta">${escapeHtml(formatDisplayDate(item.dateStr))} • ${escapeHtml(item.timeStr || "09:30")}${item.customCityName ? " • 📍 " + escapeHtml(item.customCityName) : ""} • ${escapeHtml(item.dayName)} • ${escapeHtml(item.phwar)}ဖွား</div>
               </div>
-              <button class="btn btn-danger" type="button" onclick="deleteFamilyEntry(${item.id})">ဖျက်</button>
+              <button class="btn btn-danger" type="button" onclick="deleteFamilyEntry(${Number(item.id)||0})">ဖျက်</button>
             </div>
             <div class="family-badges">
-              <span class="pill pill-gold">⛵ ${item.janakaTitle}</span>
-              <span class="pill ${ganaBadgeClass(nakGana)}">${nakName} • ${nakGana}</span>
+              <span class="pill pill-gold">⛵ ${escapeHtml(item.janakaTitle)}</span>
+              <span class="pill ${ganaBadgeClass(nakGana)}">${escapeHtml(nakName)} • ${escapeHtml(nakGana)}</span>
             </div>
             <div class="family-actions">
-              <button class="btn btn-sm btn-ghost" type="button" onclick="loadFamilyEntry(${item.id})">ပြန်ဖွင့်ကြည့်မည်</button>
+              <button class="btn btn-sm btn-ghost" type="button" onclick="loadFamilyEntry(${Number(item.id)||0})">ပြန်ဖွင့်ကြည့်မည်</button>
             </div>
           </div>
         `;
