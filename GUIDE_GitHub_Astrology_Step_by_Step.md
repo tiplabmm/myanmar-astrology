@@ -15,7 +15,7 @@ Code ရေးတတ်ဖို့ မလိုပါ။ Computer သို့�
 4. ကျန်တာတွေ မထိဘဲ **Create repository** နှိပ်ပါ။
 
 ## အဆင့် ၃ — ဖိုင်များ Upload လုပ်ရန်
-1. ရလာတဲ့ `myanmar-astrology.zip` (Version 6.1) ကို ဖိုင်ဖြည်ပါ။ အထဲမှာ ဖိုင် ၁၈ ခု ပါပါတယ်:
+1. ရလာတဲ့ `myanmar-astrology.zip` (Version 6.1) ကို ဖိုင်ဖြည်ပါ။ အထဲမှာ ဖိုင် ၁၈ ခု ပါပါတယ်။ အဓိက ဖိုင်များက:
    `index.html`, `manifest.json`, `sw.js`, `README.md`, icon ပုံ ၅ ပုံ။
 2. Repository page မှာ **uploading an existing file** ဆိုတဲ့ link (သို့မဟုတ် **Add file → Upload files**) ကို နှိပ်ပါ။
 3. ဖိုင်ဖြည်ထားတဲ့ ဖိုင် **အားလုံး** ကို ရွေးပြီး ဆွဲထည့်ပါ (drag & drop)။ Folder လိုက် မဟုတ်ဘဲ ဖိုင်တွေချည်း ထည့်ရပါမယ်။
